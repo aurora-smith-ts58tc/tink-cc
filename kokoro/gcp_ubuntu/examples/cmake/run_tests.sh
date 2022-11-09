@@ -22,6 +22,4 @@ if [[ -n "${KOKORO_ARTIFACTS_DIR:-}" ]]; then
   cd "${TINK_BASE_DIR}/tink_cc"
 fi
 
-: "${TINK_BASE_DIR:=$(cd .. && pwd)}"
-
 ./kokoro/testutils/run_cmake_tests.sh "examples" -DTINK_BUILD_TESTS=OFF
