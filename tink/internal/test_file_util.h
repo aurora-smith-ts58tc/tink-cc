@@ -20,6 +20,7 @@
 #include <string>
 
 #include "absl/strings/string_view.h"
+#include "tink/util/status.h"
 
 namespace crypto {
 namespace tink {
@@ -32,6 +33,9 @@ namespace internal {
 
 // Returns the path of the specified file in the runfiles directory.
 std::string RunfilesPath(absl::string_view path);
+
+crypto::tink::util::Status CreateTestFile(absl::string_view filename,
+                                          absl::string_view file_content);
 
 }  // namespace internal
 }  // namespace tink
