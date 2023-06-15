@@ -181,6 +181,14 @@ TEST(ConfigurationImplTest, GetKeyTypeInfoStore) {
   EXPECT_EQ((*key_manager)->get_key_type(), type_url);
 }
 
+TEST(ConfigurationImplTest, GetKeyTypeInfoStoreMissingInfoFails) {
+  Configuration config;
+  EXPECT_THAT(ConfigurationImpl::GetKeyTypeInfoStore(config)
+                  .Get("i.do.not.exist")
+                  .status(),
+              StatusIs(absl::StatusCode::kNotFound));
+}
+
 TEST(ConfigurationImplTest, GetKeysetWrapperStoreAndWrap) {
   Configuration config;
   ASSERT_THAT((ConfigurationImpl::RegisterPrimitiveWrapper(
