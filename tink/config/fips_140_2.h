@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-///////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////
 
 #ifndef TINK_CONFIG_FIPS_140_2_H_
 #define TINK_CONFIG_FIPS_140_2_H_
@@ -22,9 +22,9 @@
 namespace crypto {
 namespace tink {
 
-// Allows primitive generation using FIPS 140-2-compliant key types. Importing
-// this Configuration restricts Tink to FIPS globally and requires BoringSSL to
-// be built with the BoringCrypto module.
+// Configuration used to generate primitives using FIPS 140-2-compliant key
+// types. Importing this Configuration restricts Tink to FIPS globally and
+// requires BoringSSL to be built with the BoringCrypto module.
 const Configuration& ConfigFips140_2();
 
 }  // namespace tink
