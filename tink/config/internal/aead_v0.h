@@ -24,8 +24,8 @@ namespace crypto {
 namespace tink {
 namespace internal {
 
-// Add recommended AEAD primitive wrappers and key managers to `config`, which
-// is used to generate primitives.
+// Add recommended AEAD primitive wrappers and key managers to `config`, used to
+// generate primitives.
 util::Status AddAeadV0(Configuration& config);
 
 }  // namespace internal
