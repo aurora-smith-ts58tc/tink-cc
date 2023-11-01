@@ -37,7 +37,7 @@ const Configuration& ConfigV0() {
     CHECK_OK(internal::AddAeadV0(*config));
     CHECK_OK(internal::AddDeterministicAeadV0(*config));
     CHECK_OK(internal::AddStreamingAeadV0(*config));
-    CHECK_OK(internal::AddHybridConfigV0(*config));
+    CHECK_OK(internal::AddHybridV0(*config));
     CHECK_OK(internal::AddPrfV0(*config));
     CHECK_OK(internal::AddSignatureV0(*config));
     return config;
