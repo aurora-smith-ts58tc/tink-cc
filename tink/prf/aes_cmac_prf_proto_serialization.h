@@ -17,13 +17,18 @@
 #ifndef TINK_PRF_AES_CMAC_PRF_PROTO_SERIALIZATION_H_
 #define TINK_PRF_AES_CMAC_PRF_PROTO_SERIALIZATION_H_
 
+#include "tink/internal/mutable_serialization_registry.h"
+#include "tink/prf/internal/aes_cmac_prf_proto_serialization_impl.h"
 #include "tink/util/status.h"
 
 namespace crypto {
 namespace tink {
 
 // Registers proto parsers and serializers for AES-CMAC-PRF parameters and keys.
-crypto::tink::util::Status RegisterAesCmacPrfProtoSerialization();
+inline crypto::tink::util::Status RegisterAesCmacPrfProtoSerialization() {
+  return internal::RegisterAesCmacPrfProtoSerializationWithMutableRegistry(
+      internal::MutableSerializationRegistry::GlobalInstance());
+}
 
 }  // namespace tink
 }  // namespace crypto
