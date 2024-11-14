@@ -17,12 +17,19 @@
 #ifndef TINK_AEAD_X_AES_GCM_PROTO_SERIALIZATION_H_
 #define TINK_AEAD_X_AES_GCM_PROTO_SERIALIZATION_H_
 
+#include "tink/aead/internal/x_aes_gcm_proto_serialization_impl.h"
+#include "tink/internal/mutable_serialization_registry.h"
 #include "tink/util/status.h"
 
 namespace crypto {
 namespace tink {
 
-crypto::tink::util::Status RegisterXAesGcmProtoSerialization();
+// Registers proto parsers and serializers for X-AES-GCM parameters and
+// keys into global serialization registry.
+inline crypto::tink::util::Status RegisterXAesGcmProtoSerialization() {
+  return internal::RegisterXAesGcmProtoSerializationWithMutableRegistry(
+      internal::MutableSerializationRegistry::GlobalInstance());
+}
 
 }  // namespace tink
 }  // namespace crypto
